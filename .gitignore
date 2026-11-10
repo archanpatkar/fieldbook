@@ -3,5 +3,13 @@ docs/explorations/*
 !docs/explorations/README.md
 docs/books/*/explorations/
 
-# Python bytecode, from running the gate and its tests.
+# Python: bytecode from running the gate and its tests, and what common tools leave behind.
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
