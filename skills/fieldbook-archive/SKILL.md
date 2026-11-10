@@ -3,7 +3,7 @@ name: fieldbook-archive
 description: Move a book to the archive folder. Use only when the owner, or an agent the owner instructed, asks to archive a named book; never on your own initiative, and never just because a book landed or was set aside.
 metadata:
   suite: fieldbook
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Archive a book
@@ -40,13 +40,18 @@ In one change (core: Terms):
 1. A final history entry, kind `archived`, like the book's earlier ones: who asked, the outcome.
 2. Move `books/<item>/` to `books/archive/<item>/`, whole.
 3. Remove its line from the books index; add one to the archive README (name, outcome, landed or
-   set-aside date, archived date).
-4. Point live links at the new path. (Books local only: the same steps, without a commit.)
+   set-aside date, archived date). Where its plans both landed and were set aside, the date is the
+   last plan's, and the line says which: `landed <date>` or `set aside <date>`.
+4. Point live links at the new path.
+5. Rewrite the book's own relative links out to other documents for its new depth, one folder
+   deeper (`../` becomes `../../`); links inside the book stay as they are. (Books local only: the
+   same steps, without a commit.)
 
 ## 3. Verify
 
 - The book's README and history are at the new path.
 - No live document links to the old path.
+- Every relative link in the book that leads out of it resolves from the new path.
 
 If a check fails, fix it in the same change, or undo the move, and report which (G4).
 

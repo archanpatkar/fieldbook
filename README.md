@@ -153,7 +153,7 @@ Fieldbook is installed per repository, so the version a repository uses is in it
 
 - **One version for the suite.** Every `SKILL.md` carries it in `metadata.version`, and every
   `AGENTS.md` section the bootstrap writes carries it in its markers
-  (`<!-- fieldbook:begin how-we-work v0.5.0 -->`).
+  (`<!-- fieldbook:begin how-we-work v0.5.1 -->`).
 - **A release changes them together.** The markers tell a rerun which version a repository's docs
   came from.
-- **This release:** 0.5.0.
+- **This release:** 0.5.1.

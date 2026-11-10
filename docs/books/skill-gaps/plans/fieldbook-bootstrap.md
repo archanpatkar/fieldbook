@@ -2,7 +2,7 @@
 
 ## Status
 
-- proposed — 2026-11-07 ([entry](../history/2026-11-07-proposed.md))
+- landed — 2026-11-10 ([entry](../history/2026-11-10-landed.md))
 
 ## Goal
 
@@ -22,9 +22,17 @@
 
 ## Steps
 
-- Take gaps 5–6, 8–9 of [`fieldbook-bootstrap`](../../skill-contracts/design/gaps-found.md#fieldbook-bootstrap).
-- Fix each, update the contract, and list any set aside in Changed.
+- Take, from [`fieldbook-bootstrap`](../../skill-contracts/design/gaps-found.md#fieldbook-bootstrap): gap 6, findings the survey
+  settled are listed in the step 3 plan and confirmed there; gap 8, Fieldbook sections keep the
+  fixed order among themselves, after the repository's own text; gap 9, "several contexts" stops
+  only that rung's migration, stated in `SKILL.md` §1.
+- Update the contract to match.
+- Closed before take-up: gap 5 (a question with no default): closed by method-core's asking-channel plan.
 
 ## Changed
 
-<Once merged.>
+- **Contracts:** `fieldbook-bootstrap`: G24 (settled findings confirmed in the plan), G25 (sections keep their fixed order), G26 (several contexts stop one migration); G7, G9 and G11 adjusted
+- **ADRs:** none
+- **Packages:** `skills/fieldbook-bootstrap/`, text only
+- **Beyond Touches:** none
+- **Not done:** none

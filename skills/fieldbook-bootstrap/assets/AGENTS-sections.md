@@ -16,7 +16,7 @@
        "Before a change"; "Use the lexicon's terms" in how-we-write-docs.
      - Rung 3: the contracts bullet of "Before a change"; how-we-write-code. -->
 
-<!-- fieldbook:begin how-we-work v0.5.0 -->
+<!-- fieldbook:begin how-we-work v0.5.1 -->
 
 ## How we work
 
@@ -50,7 +50,7 @@ More: `{{docs}}/how-we-work.md`.
 
 <!-- fieldbook:end how-we-work -->
 
-<!-- fieldbook:begin how-we-write-code v0.5.0 -->
+<!-- fieldbook:begin how-we-write-code v0.5.1 -->
 
 ## How we write code
 
@@ -58,7 +58,7 @@ More: `{{docs}}/how-we-work.md`.
 
 <!-- fieldbook:end how-we-write-code -->
 
-<!-- fieldbook:begin how-we-write-docs v0.5.0 -->
+<!-- fieldbook:begin how-we-write-docs v0.5.1 -->
 
 ## How we write docs
 
@@ -76,7 +76,7 @@ Documents are for people first; agents read them the same way.
 
 <!-- fieldbook:end how-we-write-docs -->
 
-<!-- fieldbook:begin asking-judgment v0.5.0 -->
+<!-- fieldbook:begin asking-judgment v0.5.1 -->
 
 ## How we ask for judgment
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-- proposed — 2026-11-07 ([entry](../history/2026-11-07-proposed.md))
+- landed — 2026-11-10 ([entry](../history/2026-11-10-landed.md))
 
 ## Goal
 
@@ -22,9 +22,15 @@
 
 ## Steps
 
-- Take gaps 5 of [`fieldbook-lexicon`](../../skill-contracts/design/gaps-found.md#fieldbook-lexicon).
-- Fix each, update the contract, and list any set aside in Changed.
+- Take, from [`fieldbook-lexicon`](../../skill-contracts/design/gaps-found.md#fieldbook-lexicon): gap 5, the description fires
+  "when such a name uses a domain word".
+- Update the contract to match.
+- Closed before take-up: none.
 
 ## Changed
 
-<Once merged.>
+- **Contracts:** `fieldbook-lexicon`: G16 (only domain words)
+- **ADRs:** none
+- **Packages:** `skills/fieldbook-lexicon/`, text only
+- **Beyond Touches:** none
+- **Not done:** none

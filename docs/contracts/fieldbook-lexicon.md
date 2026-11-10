@@ -75,6 +75,10 @@ confirmation writes `basket.md` with "Don't say: cart" and its index line.
 - **G15 Every gap has a home:** an open question goes to the book of the current work; with
   none, the owner is asked; a changed meaning settled by an ADR or how we work is recorded in the
   book of the current work (SKILL.md, §2 "Done when"; §3).
+- **G16 Only domain words:** the skill applies to a domain word, and to a name for a type, test,
+  failure code or book only where that name uses one; a name made of general programming words
+  needs no entry, as the lexicon holds only terms specific to the project. (SKILL.md,
+  description: "or when a name for a type, test, failure code or book uses a domain word".)
 
 ## Failures
 

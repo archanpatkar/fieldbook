@@ -28,9 +28,9 @@ the ADR instead.
 
 - **G1 The repository holds the rules:** the skill reads the repository's own documents first,
   and uses its bundled assets only where the repository has none.
-  - It reads `AGENTS.md`, `how-we-work.md`, the plans, the book's Rules and Constraints, and the
-    contracts and ADRs the change touches, and these win over its own checks (SKILL.md, §1 Scope,
-    Read). It bundles no assets: `SKILL.md` is its only file.
+  - It reads `AGENTS.md`, `how-we-work.md`, the plans, the book's Rules and Constraints, the
+    contracts and ADRs the change touches, and the lexicon, and these win over its own checks
+    (SKILL.md, §1 Scope, Read). It bundles no assets: `SKILL.md` is its only file.
 - **G2 The rung:** the skill reads the `rung` setting and applies only what the core's rung table
   allows for it.
   - A check of a part the rung does not include is not applicable, per check; the rung wins over
@@ -63,7 +63,8 @@ the ADR instead.
   a commit, the plan's Changed or a comment (SKILL.md, §2 Check, F).
 - **G12 Blocking findings:** these are reported as Blocking: beyond Touches without a reason; an
   accepted ADR's text edited; a contract ahead of the code; a committed link into an exploration;
-  a contradicted ADR not flagged; a move without its history entry (SKILL.md, §3 Report).
+  a contradicted ADR not flagged; a move without its history entry; a path the Constraints put
+  off-limits touched (A3) (SKILL.md, §3 Report).
 - **G13 Owner's findings and nits:** beyond Touches with a reason, an undeclared term, and a
   heuristic set aside with its reason are reported For the owner; docs style and naming are Nits
   (SKILL.md, §3 Report).
@@ -72,6 +73,13 @@ the ADR instead.
   opening; §3 Report).
 - **G15 Blocking stops a merge:** a Blocking finding means the merge move's requirement fails;
   the piece is not merged (SKILL.md, §3 Report; core: Moves).
+- **G16 Every finding has a tier:** a finding not named under Blocking or Nits, or under For the
+  owner in G13 (for example C2, code changed without its contract, or an unattributed path), is
+  reported For the owner (SKILL.md, §3 Report).
+- **G17 Lexicon read for D:** the audit reads the lexicon before group D checks names against it
+  (SKILL.md, §1 Scope, Read; §2 Check, D).
+- **G18 Docs style follows the repository:** E checks against the repository's "How we write
+  docs"; where the repository has none, E is not applicable (SKILL.md, §2 Check, E).
 
 ## Failures
 
@@ -80,9 +88,11 @@ the ADR instead.
 - **Missing parts are outcomes, not failures:**
   - no rung recorded: all checks apply (G2);
   - no "How we write code" in `AGENTS.md`: F is not applicable (G11);
+  - no "How we write docs" in the repository: E is not applicable (G18);
   - a part not set up at the recorded rung: its checks are not applicable, with why (G2, G8).
 - **Findings are the failure signal.** A rule the change breaks is a finding in the report, under
-  its tier (G12, G13); the caller resolves it by the smallest change the finding names (G14).
+  its tier (G12, G13, G16); the caller resolves it by the smallest change the finding names
+  (G14).
 
 ## Not promised
 
@@ -90,8 +100,6 @@ the ADR instead.
   asked (G5).
 - **No enforcement.** Blocking is a tier in the report; the skill does not itself stop a commit,
   merge or report of done.
-- **No tier for every check.** Findings outside the tiers named in G12 and G13 (for example A3, an
-  off-limits path touched, or C2, code changed without its contract) have no stated tier.
 - **No script.** The skill ships no script and does not require one; checks are done by script
   only when the repository has one (G9).
 - **Nothing beyond the change.** Paths outside the change are not audited.

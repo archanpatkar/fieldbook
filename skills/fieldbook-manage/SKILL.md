@@ -3,7 +3,7 @@ name: fieldbook-manage
 description: Keep a book, the record of one item of work. Use when work starts, a plan is written or redrawn, work is taken up, a decision is made, a piece is merged, landed, sent back or set aside, or a history entry is due.
 metadata:
   suite: fieldbook
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Book

@@ -7,7 +7,7 @@
 
 - Proposed by Archan Patkar, 2026-11-07, with Fieldbook 0.4.0
 - Taken up: 2026-11-07, the setup to rungs 1, 2 and 3
-- Rungs 1–3 and 0.5.0 landed 2026-11-10
+- Rungs 1–3 and 0.5.1 landed 2026-11-10
 
 ## Scope
 
@@ -58,6 +58,7 @@ repository that ships them.
   turned on for scripts with 0.5.0
 - Upgraded to Fieldbook 0.5.0 — 2026-11-10: settings, the code profile for scripts, the new asking
   section, stamps
+- Upgraded to Fieldbook 0.5.1 — 2026-11-10: by stamps; markers only
 
 **Merged**
 

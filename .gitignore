@@ -2,3 +2,6 @@
 docs/explorations/*
 !docs/explorations/README.md
 docs/books/*/explorations/
+
+# Python bytecode, from running the gate and its tests.
+__pycache__/

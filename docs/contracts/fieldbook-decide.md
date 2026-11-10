@@ -2,7 +2,7 @@
 
 `fieldbook-decide` owns ADRs: it tests whether a decision earns one, writes it, and supersedes an
 accepted ADR in whole or in part. Book: [skill-contracts](../books/skill-contracts/). ADRs: none.
-Skill: [`SKILL.md`](../../skills/fieldbook-decide/SKILL.md), version 0.4.1.
+Skill: [`SKILL.md`](../../skills/fieldbook-decide/SKILL.md).
 
 Shared rules: the skill's [core](../../skills/fieldbook-decide/references/core.md), identical in
 every skill. Its terms, moves, roles and settings are the ones this contract uses.
@@ -78,6 +78,15 @@ every skill. Its terms, moves, roles and settings are the ones this contract use
   version and a hash of it as installed (core: Stamps) (SKILL.md, opening).
 - **G16 A history entry has a template:** without `fieldbook-manage`, the entry starts from the
   repository's history-entry template, else from the bundled one (SKILL.md, §5).
+- **G17 The index follows the status:** each ADR's index line in the ADR README shows its status;
+  when an ADR is superseded, in whole or in part, its index line takes the new status in the same
+  change as its status line. (SKILL.md, §3 Write, "The index line"; §4 Supersede.)
+- **G18 A retired decision's wording:** a decision that simply stops applying is retired by a new
+  ADR saying so, and the old ADR's status reads `superseded by <stem>`, as for a whole
+  supersession. (SKILL.md, §4 Supersede.)
+- **G19 No supersession, and proposed means not yet binding:** an ADR that replaces none says
+  `Supersedes: none`; a proposed ADR constrains nothing yet. (SKILL.md, §3 Write, "Supersedes"
+  and "Status".)
 
 ## Failures
 
@@ -100,8 +109,6 @@ every skill. Its terms, moves, roles and settings are the ones this contract use
   not say the skill waits for an answer, or what it does if the owner disagrees.
 - **Where ADRs live:** `<adr>` is the repository's ADR folder; the skill does not name a path,
   nor where it installs the bundled assets when the repository has none.
-- **The index line after a supersession:** §4 changes the old ADR's status line; whether its index
-  line in the ADR README is updated too is not said.
 - **Contract changes:** the skill names the contracts a decision constrains (§2) but never edits
   them (G13).
 - **Commits:** the skill makes one change (G14); it does not commit it.

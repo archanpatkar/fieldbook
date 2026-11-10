@@ -1,18 +1,19 @@
 # `fieldbook-parallel`
 
 What [`fieldbook-parallel`](../../skills/fieldbook-parallel/SKILL.md) guarantees as merged: it runs
-taken-up plans as parallel streams in git worktrees, and merges them back into the working branch
-one at a time. Book: [skill-contracts](../books/skill-contracts/).
+taken-up plans as parallel streams, in git worktrees or in a shared checkout, and merges them back
+into the working branch one at a time. Book: [skill-contracts](../books/skill-contracts/).
 
 Shared rules: the skill's [core](../../skills/fieldbook-parallel/references/core.md), identical in
 every skill. Its terms, moves, roles and settings are the ones this contract uses.
 
 ## The model
 
-- **Stream:** one or more taken-up plans, from one book or several, built by one agent in its own
-  worktree and branch. Example: stream `refunds` builds the refunds book's two plans.
-- **Worktree:** a git worktree per stream, made from the working branch in a folder git ignores. It
-  sees only committed files.
+- **Stream:** one or more taken-up plans, from one book or several, built by one agent: in its own
+  worktree and branch, or, in a shared checkout, in the main checkout without committing. Example:
+  stream `refunds` builds the refunds book's two plans.
+- **Worktree:** in worktree mode, a git worktree per stream, made from the working branch in a
+  folder git ignores. It sees only committed files.
 - **Allow-list:** the files a stream may change: the union of its plans' Touches, with what they
   imply, less any files split away to another stream.
 - **Working branch:** the branch the streams start from and merge back into. It and the main
@@ -107,6 +108,11 @@ every skill. Its terms, moves, roles and settings are the ones this contract use
   `gate`, taking the core's default for any missing (SKILL.md, opening).
 - **G24 A history entry has a template:** without `fieldbook-manage`, a merged plan's entry starts
   from the repository's history-entry template, else from the bundled one (SKILL.md, §5 step 5).
+- **G25 Branches are deleted only with permission:** a stream's branch is deleted only with the
+  owner's permission, never at the coordinator's own discretion; an unmerged branch is kept and
+  reported (SKILL.md, §5 Merge back, step 7).
+- **G26 The description names both modes:** git worktrees or a shared checkout, as the
+  `committer` setting chooses (SKILL.md, frontmatter description; §1 The mode).
 
 ## Failures
 
@@ -133,15 +139,12 @@ every skill. Its terms, moves, roles and settings are the ones this contract use
   the brief and the audit are the only means.
 - **No rung recorded:** the skill proceeds, and does not say what it does when no verify choice or
   gate command is recorded either.
-- **Branch deletion:** the worktree is removed after merge; the stream's branch is not said to be.
 - **The worktrees folder:** its name and place are not fixed, only that git ignores it.
-- **Who commits:** the skill assumes the coordinator and streams commit (briefs, pieces, merges);
-  it says nothing for a repository where only the owner commits.
 
 ## Limits
 
-- **Git worktrees only:** every stream has a worktree and a branch; the skill has no mode without
-  them (SKILL.md, description and §2).
+- **Two modes only:** git worktrees, one worktree and branch per stream, or a shared checkout in
+  which no stream commits (SKILL.md, description, §1 The mode and §2).
 - **Committed state only:** a stream sees only what is committed on the working branch when its
   worktree is made, plus what is merged or committed into its branch later (SKILL.md, §1, §4).
 - **Serial merge-back:** however many streams run, they merge back one at a time (SKILL.md, §5).

@@ -139,6 +139,20 @@ def section_text(text, heading):
     return match.group(1).strip() if match else ""
 
 
+def check_tests():
+    """The scripts' tests pass. A copy without tests/ (as the tests make) skips this."""
+    tests = ROOT / "tests"
+    if not tests.is_dir():
+        return
+    result = subprocess.run(
+        [sys.executable, "-I", "-m", "unittest", "discover", "-s", str(tests)],
+        capture_output=True, text=True, cwd=ROOT,
+    )
+    if result.returncode != 0:
+        summary = result.stderr.strip().splitlines()[-1] if result.stderr.strip() else "failed"
+        yield f"tests/: {summary}; run python3 -I -m unittest discover -s tests"
+
+
 def check_placeholders():
     for path in [ROOT / "AGENTS.md", *(p for p in documents() if p.is_relative_to(ROOT / "docs"))]:
         for number, line in enumerate(path.read_text().splitlines(), 1):
@@ -153,6 +167,7 @@ CHECKS = [
     ("no placeholders in installed docs", check_placeholders),
     ("the books index is what the books say", check_books_index),
     ("plan Status matches its entry", check_plan_status),
+    ("the scripts' tests pass", check_tests),
 ]
 
 

@@ -1,9 +1,9 @@
 ---
 name: fieldbook-parallel
-description: Run taken-up plans as parallel streams in git worktrees and merge them back into the working branch. Use only when the user asks to run work in parallel or in streams.
+description: Run taken-up plans as parallel streams, in git worktrees or in a shared checkout as the committer setting chooses, and merge them back into the working branch. Use only when the user asks to run work in parallel or in streams.
 metadata:
   suite: fieldbook
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Parallel streams
@@ -105,6 +105,8 @@ change for the committer.
    installed; otherwise from the repository's history-entry template, else from
    `assets/books/templates/history-entry.md`).
 6. Remove the worktree once its branch is merged.
+7. **The stream's branch** is deleted only with the owner's permission, never at your own
+   discretion. An unmerged branch is kept, and reported.
 
 **Done when** every stream is merged with the chosen verification passing, or reported with why
 not, and every merged plan has its history entry.

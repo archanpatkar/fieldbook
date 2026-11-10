@@ -164,4 +164,3 @@ The skill has no error codes; these are the outcomes where it stops short of a m
   and Status lines are kept equal by hand.
 - **Status lines are one line;** narrative goes in history (SKILL.md, Writing).
 - **Plan size:** no numeric bound; a plan that grows is split, by judgement.
-- **Version:** stated for `fieldbook-manage` 0.4.1.

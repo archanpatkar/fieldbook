@@ -3,15 +3,15 @@
 ## Status
 
 - Proposed by Archan Patkar, 2026-11-07
-- Taken up: not yet
-- Proposed; six plans, one per skill, none taken up
+- Taken up: 2026-11-10, six plans; after [script-tests](../script-tests/)
+- Landed 2026-11-10
 
 ## Scope
 
 - **In:** each skill's own gaps, the ones no shared cause explains, one plan per skill:
-  - [`fieldbook-archive`](plans/fieldbook-archive.md): 3 gaps
+  - [`fieldbook-archive`](plans/fieldbook-archive.md): 2 gaps
   - [`fieldbook-audit`](plans/fieldbook-audit.md): 3 gaps
-  - [`fieldbook-bootstrap`](plans/fieldbook-bootstrap.md): 4 gaps
+  - [`fieldbook-bootstrap`](plans/fieldbook-bootstrap.md): 3 gaps
   - [`fieldbook-decide`](plans/fieldbook-decide.md): 3 gaps
   - [`fieldbook-lexicon`](plans/fieldbook-lexicon.md): 1 gap
   - [`fieldbook-parallel`](plans/fieldbook-parallel.md): 1 gap
@@ -42,7 +42,12 @@ are small and independent. The rest have shared causes and moved to method-core 
 
 **Landed**
 
-- none yet
+- [`fieldbook-archive`](plans/fieldbook-archive.md) — 2026-11-10
+- [`fieldbook-audit`](plans/fieldbook-audit.md) — 2026-11-10
+- [`fieldbook-bootstrap`](plans/fieldbook-bootstrap.md) — 2026-11-10
+- [`fieldbook-decide`](plans/fieldbook-decide.md) — 2026-11-10
+- [`fieldbook-lexicon`](plans/fieldbook-lexicon.md) — 2026-11-10
+- [`fieldbook-parallel`](plans/fieldbook-parallel.md) — 2026-11-10
 
 **Merged**
 
@@ -54,12 +59,7 @@ are small and independent. The rest have shared causes and moved to method-core 
 
 **Next**
 
-- [`fieldbook-archive`](plans/fieldbook-archive.md)
-- [`fieldbook-audit`](plans/fieldbook-audit.md)
-- [`fieldbook-bootstrap`](plans/fieldbook-bootstrap.md)
-- [`fieldbook-decide`](plans/fieldbook-decide.md)
-- [`fieldbook-lexicon`](plans/fieldbook-lexicon.md)
-- [`fieldbook-parallel`](plans/fieldbook-parallel.md)
+- none
 
 **Set aside**
 
@@ -74,14 +74,15 @@ are small and independent. The rest have shared causes and moved to method-core 
 ## Constraints
 
 - The owner commits.
-- No plan here starts until [method-core](../method-core/) and [install-stamps](../install-stamps/)
-  land: their changes rewrite the text these fixes would touch.
+- No plan here starts until [script-tests](../script-tests/) lands.
+- A stream's branch is deleted only with the owner's permission.
 
 ## Open questions
 
-1. Run the six plans in parallel? — Recommend yes, once method-core and install-stamps land: each
-   touches one skill and its contract, so their Touches don't overlap.
-2. Ship in 0.5.0 or a later release? — Recommend a later one: 0.5.0 already changes rules.
+- none. Shipped as [0.5.1](../release-0-5-1/).
+
+Settled at take-up ([entry](history/2026-11-10-taken-up.md)): run in parallel, in the shared checkout,
+after script-tests.
 
 ## History
 

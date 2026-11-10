@@ -1,7 +1,7 @@
 # `fieldbook-bootstrap`
 
 What [`skills/fieldbook-bootstrap/`](../../skills/fieldbook-bootstrap/SKILL.md) guarantees as
-merged (suite version 0.4.1): it sets up the method in a repository, `AGENTS.md` and the docs, rung
+merged: it sets up the method in a repository, `AGENTS.md` and the docs, rung
 by rung, teaching each choice as it asks, and climbs or upgrades an earlier setup. Book:
 [skill-contracts](../books/skill-contracts/). ADRs: none.
 
@@ -62,19 +62,21 @@ The shared G1–G4 hold, as the core states them; the skill's own guarantees are
 - **G7 A recommendation is never an answer.** Questions follow "How we ask for judgment", each
   with a recommended answer drawn from the survey (explorations: none, both explained), through
   the harness's question tool when there is one, otherwise numbered. Step 2 is done only when
-  every question of every rung climbed has the person's answer. (SKILL.md, §2)
+  every question asked, of every rung climbed, has the person's answer; a survey finding stands
+  for an answer only once step 3 confirms it (G24). (SKILL.md, §2)
 - **G8 The person chooses the rung.** The skill recommends a starting rung and, after each rung,
   asks to stop or climb, recommending stopping after the starting rung. It writes only the parts
   of the rungs climbed. (SKILL.md, §2 items 1 and 3; §4 Write)
 - **G9 Nothing is written before confirmation.** Step 3 lists every change, grouped as create,
   insert between markers, append to `.gitignore`, and leave (reported), with the diff for anything
-  that exists and differs. Any change to the list comes back through step 3.
+  that exists and differs, and before it the findings settled by the survey (G24). Any change to
+  the list comes back through step 3.
   (SKILL.md, §3 Show the plan)
 - **G10 Writes exactly the confirmed list.** No file is created where one exists, and committing is
   left to the person. (SKILL.md, §4 Write; §5 Verify: "nothing else changed")
 - **G11 Text outside markers stays as it is.** Sections go between versioned markers, after the
-  existing content of `AGENTS.md`. The skill lists rules in the existing text that overlap or
-  contradict its sections, for the owner, and rewrites none.
+  repository's own text in `AGENTS.md`, in their fixed order (G25). The skill lists rules in the
+  existing text that overlap or contradict its sections, for the owner, and rewrites none.
   (SKILL.md, §4 Write; [`adapting.md`](../../skills/fieldbook-bootstrap/references/adapting.md),
   "Agents files")
 - **G12 A declined universal section is kept elsewhere.** A declined How we work or How we ask
@@ -121,15 +123,28 @@ The shared G1–G4 hold, as the core states them; the skill's own guarantees are
   state, and whether the skills' `references/core.md` copies are identical; a missing file is
   reinstalled through step 3, even at the same version (SKILL.md, §1 Survey; Rerun).
 
+- **G24 What the survey settled is confirmed, not assumed.** A question the survey settled is
+  not asked in step 2; it is listed in the step 3 plan as a finding, with what it sets, and the
+  person confirms it with the list. A finding the person corrects becomes an answer.
+  (SKILL.md, §2; §3 Show the plan)
+- **G25 Sections keep their fixed order.** Fieldbook's `AGENTS.md` sections come after the
+  repository's own text, and among themselves in the order of `AGENTS-sections.md`; a section
+  added on a climb goes into its place in that order, not last. (SKILL.md, §4 Write, "`AGENTS.md`";
+  adapting.md, "Agents files")
+- **G26 Several contexts stop one migration, not the bootstrap.** Two lexicons or two ADR folders
+  found by the survey are reported; the migration of the rung that covers them stops for the
+  owner's decision, and the rest of the bootstrap goes on. (SKILL.md, §1 Survey; adapting.md,
+  "Lexicon")
+
 ## Failures
 
 - **No confirmation:** step 3 is not done, so nothing is written. Changes to the list loop back
   through step 3. (SKILL.md, §3)
 - **A question unanswered:** step 2 is not done; a recommendation does not stand in for the
   answer. (SKILL.md, §2)
-- **Several contexts** (several lexicons or ADR folders): the skill reports it and stops for the
-  owner's decision, since the method holds one context per repository.
-  (adapting.md, "Lexicon")
+- **Several contexts** (several lexicons or ADR folders): the skill reports it, and that rung's
+  migration stops for the owner's decision, since the method holds one context per repository;
+  the rest of the bootstrap goes on (G26). (SKILL.md, §1 Survey; adapting.md, "Lexicon")
 - **Same version, no climb:** not an error; "nothing to change" is the report and nothing is
   written. (SKILL.md, Rerun)
 - **A verify check fails:** reported with what was written; fixed only through step 3 (G4).
@@ -154,7 +169,7 @@ decision on contexts made.
 
 - **Three rungs.** Nothing above rung 3.
 - **One context per repository:** one lexicon, one ADR folder.
-- **One suite version.** Markers carry the version from `metadata.version` in SKILL.md (0.4.1);
-  a rerun distinguishes only same version and older.
+- **One suite version.** Markers carry the version from `metadata.version` in SKILL.md; a rerun
+  distinguishes only same version and older.
 - **Markdown only.** It writes `AGENTS.md` (or `CLAUDE.md` when the rename is declined), the docs
   under the chosen docs root, and `.gitignore` lines; no code and no tool configuration.

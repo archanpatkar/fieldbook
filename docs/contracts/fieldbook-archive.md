@@ -54,8 +54,8 @@ the plans and READMEs that linked to it, in one change.
 - **G7 No open work is archived.** It archives a book only when nothing in it is taken up or next:
   every plan is landed or set aside (SKILL.md, §1 Check; archive README, second paragraph).
 - **G8 One change.** The final entry, the move, the index and archive README lines, and the
-  repointed links are made in one change; where books are local only, the same steps without a
-  commit (SKILL.md, §2 Archive).
+  repointed and rewritten links are made in one change; where books are local only, the same steps
+  without a commit (SKILL.md, §2 Archive).
 - **G9 A final entry names the request.** It writes a last history entry, kind `archived`, like
   the book's earlier ones, saying who asked and the outcome (SKILL.md, §2 step 1;
   §3 **Done when**).
@@ -63,7 +63,8 @@ the plans and READMEs that linked to it, in one change.
   plans, design and history stay readable there as they were (SKILL.md, §2 step 2; archive README,
   first paragraph).
 - **G11 The indexes agree.** The book's line leaves the books index, and one line joins the archive
-  README with its name, outcome, landed or set-aside date, and archived date (SKILL.md, §2 step 3).
+  README with its name, outcome, landed or set-aside date (see G16), and archived date (SKILL.md,
+  §2 step 3).
 - **G12 Live links follow; history does not move.** Every live document linking into the book is
   listed first and pointed at the new path; history entries and ADRs keep their links as written,
   and the archive README line makes the book findable from them (SKILL.md, §1 Check; §2 step 4).
@@ -71,6 +72,12 @@ the plans and READMEs that linked to it, in one change.
   and that no live document links to the old path (SKILL.md, §3 Verify).
 - **G14 Installs are stamped:** the file it installs starts with a stamp naming its template, the
   version and a hash of it as installed (core: Stamps) (SKILL.md, opening).
+- **G15 The book's own links follow it.** Its relative links out to other documents are rewritten
+  for its new depth, one folder deeper; links inside the book stay as they are. Afterwards it
+  checks that every such link resolves from the new path (SKILL.md, §2 step 5; §3 Verify).
+- **G16 One date, named.** For a book whose plans both landed and were set aside, the archive
+  README line takes the last plan's date and says whether that plan landed or was set aside
+  (SKILL.md, §2 step 3).
 
 ## Failures
 
@@ -89,8 +96,6 @@ the plans and READMEs that linked to it, in one change.
   in fact instructed by the owner.
 - **Old paths keep working** is not promised: links from history entries and ADRs point at the old
   path after the move, by design.
-- **The book's own outbound links** are not promised to be fixed: moving it one level deeper is
-  not followed by any step that repoints its relative links to other documents.
 - **Live documents** beyond the listed kinds (READMEs, plans, contracts, lexicon) are not named;
   whether `how-we-work.md` or `AGENTS.md` count is left to the reader.
 - **Undoing an archive** (moving a book back) is not described.

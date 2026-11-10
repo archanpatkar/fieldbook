@@ -1,4 +1,4 @@
-<!-- fieldbook:begin how-we-work v0.5.0 sha:41420df6b973 -->
+<!-- fieldbook:begin how-we-work v0.5.1 sha:41420df6b973 -->
 
 ## How we work
 
@@ -32,7 +32,7 @@ More: `docs/how-we-work.md`.
 
 <!-- fieldbook:end how-we-work -->
 
-<!-- fieldbook:begin how-we-write-code v0.5.0 sha:04d5ca59df9f -->
+<!-- fieldbook:begin how-we-write-code v0.5.1 sha:04d5ca59df9f -->
 
 ## How we write code
 
@@ -147,7 +147,7 @@ hacks and second-best paths.
 
 <!-- fieldbook:end how-we-write-code -->
 
-<!-- fieldbook:begin how-we-write-docs v0.5.0 sha:e539e08bc1cd -->
+<!-- fieldbook:begin how-we-write-docs v0.5.1 sha:e539e08bc1cd -->
 
 ## How we write docs
 
@@ -165,7 +165,7 @@ Documents are for people first; agents read them the same way.
 
 <!-- fieldbook:end how-we-write-docs -->
 
-<!-- fieldbook:begin asking-judgment v0.5.0 sha:6d8d66cdb9a4 -->
+<!-- fieldbook:begin asking-judgment v0.5.1 sha:6d8d66cdb9a4 -->
 
 ## How we ask for judgment
 

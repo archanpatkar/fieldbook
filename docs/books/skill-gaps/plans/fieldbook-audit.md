@@ -2,7 +2,7 @@
 
 ## Status
 
-- proposed — 2026-11-07 ([entry](../history/2026-11-07-proposed.md))
+- landed — 2026-11-10 ([entry](../history/2026-11-10-landed.md))
 
 ## Goal
 
@@ -22,9 +22,16 @@
 
 ## Steps
 
-- Take gaps 1 (the tiers), 4–5 of [`fieldbook-audit`](../../skill-contracts/design/gaps-found.md#fieldbook-audit).
-- Fix each, update the contract, and list any set aside in Changed.
+- Take, from [`fieldbook-audit`](../../skill-contracts/design/gaps-found.md#fieldbook-audit): gap 1, every finding has a tier (A3
+  Blocking; any unlisted finding For the owner); gap 4, the lexicon is in §1's read list; gap 5,
+  check E is not applicable where the repository has no "How we write docs".
+- Update the contract to match.
+- Closed before take-up: none.
 
 ## Changed
 
-<Once merged.>
+- **Contracts:** `fieldbook-audit`: G16 (every finding has a tier), G17 (the lexicon read for D), G18 (docs style follows the repository); G1 and G12 adjusted; the Not promised line about untiered checks removed
+- **ADRs:** none
+- **Packages:** `skills/fieldbook-audit/`, text only
+- **Beyond Touches:** none
+- **Not done:** none

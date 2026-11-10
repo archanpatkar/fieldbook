@@ -3,7 +3,7 @@ name: fieldbook-bootstrap
 description: Set up the Fieldbook method in this repository (AGENTS.md and the docs) rung by rung, teaching each choice as it asks; climb to a higher rung, or bring an earlier setup up to date. Use only when the user asks to bootstrap, set up or climb Fieldbook.
 metadata:
   suite: fieldbook
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Bootstrap
@@ -43,6 +43,10 @@ Read; write nothing.
 
 **Done when** each item has a finding, "none" included. Markers found: go to **Rerun** below.
 
+**Several contexts** (two lexicons, or two ADR folders): the method holds one per repository.
+Report it; the migration of the rung that covers them stops for the owner's decision, and the rest
+of the bootstrap goes on ([`references/adapting.md`](references/adapting.md)).
+
 ## 2. Teach and ask, rung by rung
 
 Follow [`references/teaching.md`](references/teaching.md):
@@ -61,19 +65,23 @@ Follow [`references/teaching.md`](references/teaching.md):
      (default), or leave ([`references/adapting.md`](references/adapting.md)).
 3. **After each rung:** stop, or climb to the next now. Recommend stopping after the starting rung.
 
-Ask only what the survey could not settle; still teach what the person has not seen. Ask as "How
-we ask for judgment" says (core: Asking): each question with its recommendation (a question with
-no default, such as explorations, has none); through the harness's question tool when there is one,
-in the batches it allows, a rung's questions split as needed; otherwise numbered, so the person
-can answer in one line. **Done when** every question of every rung climbed has the person's answer. A
-recommendation is never an answer.
+Ask only what the survey could not settle; still teach what the person has not seen. What the
+survey settled is not asked here: it goes into the step 3 plan as a finding, and is confirmed
+there. Ask as "How we ask for judgment" says (core: Asking): each question with its
+recommendation (a question with no default, such as explorations, has none); through the
+harness's question tool when there is one, in the batches it allows, a rung's questions split as
+needed; otherwise numbered, so the person can answer in one line. **Done when** every question
+asked, of every rung climbed, has the person's answer. A recommendation is never an answer, nor is
+a finding until step 3 confirms it.
 
 ## 3. Show the plan
 
 List every change, grouped: **create**, **insert between markers**, **append to `.gitignore`**,
-**leave, reported**. Show the diff for anything that exists and differs.
+**leave, reported**. Show the diff for anything that exists and differs. Before the list, the
+**settled by the survey** findings that stand for answers (step 2), each with what it sets.
 
-**Done when** the person confirms the list. Changes to it come back through this step.
+**Done when** the person confirms the list and the settled findings; a finding the person
+corrects becomes an answer. Changes to the list come back through this step.
 
 ## 4. Write
 
@@ -83,8 +91,10 @@ Stamps), and each `AGENTS.md` section's begin marker carries the hash of its tex
 `<!-- fieldbook:begin <section> v<version> sha:<hash> -->`. Committing is left to the person.
 
 - **`AGENTS.md`:** each chosen section between `<!-- fieldbook:begin <section> v<version> -->` and
-  `<!-- fieldbook:end <section> -->`, after existing content, with only the parts of the rungs
-  climbed. Text outside markers stays as it is. A declined universal section (How we work, How we
+  `<!-- fieldbook:end <section> -->`, with only the parts of the rungs climbed. Fieldbook's
+  sections come after the repository's own text, among themselves in the fixed order of
+  `assets/AGENTS-sections.md`; a section added on a climb goes into its place in that order, not
+  last. Text outside markers stays as it is. A declined universal section (How we work, How we
   ask for judgment) goes into `how-we-work.md` instead, so the rule exists once.
 - **`how-we-work.md`** records every answer as a named setting (core: Settings), the `rung`
   reached among them; a setting of a rung not climbed reads "not yet".

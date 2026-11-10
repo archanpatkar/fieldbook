@@ -1,9 +1,9 @@
 ---
 name: fieldbook-lexicon
-description: Settle a term in the project lexicon. Use when a domain word is new, fuzzy, overloaded or contested, or when naming types, tests, failure codes or books.
+description: Settle a term in the project lexicon. Use when a domain word is new, fuzzy, overloaded or contested, or when a name for a type, test, failure code or book uses a domain word.
 metadata:
   suite: fieldbook
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Lexicon

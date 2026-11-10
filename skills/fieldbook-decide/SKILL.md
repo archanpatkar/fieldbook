@@ -3,7 +3,7 @@ name: fieldbook-decide
 description: Record a decision as an ADR, or supersede one in whole or in part. Use when a choice is hard to reverse, surprising without context and a real trade-off, or when work contradicts an accepted ADR.
 metadata:
   suite: fieldbook
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Decide
@@ -49,12 +49,13 @@ Any one missing: it is a `decision` history entry of the book, not an ADR. Stop 
   The slug is the identity; references name the whole stem. A slug already used that day is
   refused; pick a sharper one. Existing numbered ADRs keep their names.
 - **Status:** `proposed` until the owner accepts; then `accepted`. A proposed ADR may still be
-  revised; an accepted one is not. Accepting is the owner's, in its own change, with a `decision`
-  entry in the book.
+  revised, and constrains nothing yet; an accepted one is not revised. Accepting is the owner's,
+  in its own change, with a `decision` entry in the book.
 - **Title:** the decision, stated; then the template's sections, optional ones only if they add.
 - **Who decided:** the owner, or "under the owner's delegation" with the entry recording it.
-- **Supersedes:** the ADR it replaces and, for a partial supersession, exactly which part.
-- **The index line** in the ADR README.
+- **Supersedes:** the ADR it replaces and, for a partial supersession, exactly which part; or
+  `none`.
+- **The index line** in the ADR README, with the ADR's status.
 
 ## 4. Supersede
 
@@ -62,7 +63,10 @@ The only edit to an accepted ADR is its status line:
 
 - whole: `superseded by <new ADR's stem>`;
 - part: `accepted, partly superseded by <new ADR's stem>`; the new ADR says which part;
-- a decision that simply stops applying: a new ADR saying so, and the old status pointing to it.
+- a decision that simply stops applying: a new ADR saying so, and the old status
+  `superseded by <new ADR's stem>`, as for a whole supersession.
+
+The old ADR's index line in the ADR README takes the new status in the same change.
 
 ## 5. Follow through
 

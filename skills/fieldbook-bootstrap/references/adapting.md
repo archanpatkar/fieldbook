@@ -5,8 +5,9 @@ bootstrap's write list; "later" is a plan of the adoption book.
 
 ## Agents files (rung 1)
 
-- **`AGENTS.md` exists:** add the chosen sections between markers after its content. List rules in
-  the existing text that overlap or contradict them, for the owner; rewrite none.
+- **`AGENTS.md` exists:** add the chosen sections between markers after its content, in their
+  fixed order (`assets/AGENTS-sections.md`). List rules in the existing text that overlap or
+  contradict them, for the owner; rewrite none.
 - **Only `CLAUDE.md` exists:** recommend renaming it to `AGENTS.md` with `CLAUDE.md` a symlink to
   it, so every agent reads one file. If declined, add the sections to `CLAUDE.md`.
 - **Both, as separate files:** add the sections to `AGENTS.md`; recommend making `CLAUDE.md` a
@@ -20,7 +21,8 @@ Each kind belongs to a rung; it is asked about when that rung is climbed.
   lexicon's format, with an example sentence for each. Implementation detail goes to the book or
   contract it belongs to. The old file is removed when the plan lands; no stub.
 - **Several contexts** (several lexicons or ADR folders): one context per repository for now.
-  Report it and stop for the owner's decision.
+  Report it and stop this rung's migration for the owner's decision; the rest of the bootstrap
+  goes on.
 
 ## Decisions (rung 2)
 
