@@ -1,6 +1,6 @@
 # Fieldbook
 
-## The situation
+### The situation
 
 More and more code is written by people and coding agents together. An agent can be very capable,
 but it acts on what it is told and what it can find. Most of what a team knows isn't written
@@ -14,7 +14,7 @@ as long as the work. An agent starting today needs what an agent learned yesterd
 reviewing needs to see what was decided while they were away. The knowledge has to live somewhere
 that outlasts every session: in the repository itself.
 
-## The idea
+### The idea
 
 A field book is what a researcher keeps on site: dated notes in plain words, written as the work
 happens, so someone who wasn't there can follow what was done and why.
@@ -23,7 +23,7 @@ Fieldbook brings that habit to a code repository. Knowledge is written down wher
 agents read it, in small, familiar shapes, as the work goes rather than after it. Over time, the
 repository itself teaches whoever reads it, person or agent, today or months from now.
 
-## Books: living records of work
+### Books: living records of work
 
 Each piece of work gets a **book**. A book is a living thing:
 
@@ -36,7 +36,7 @@ Each piece of work gets a **book**. A book is a living thing:
 
 Anyone, person or agent, can pick the work up from its book alone, in any session.
 
-## Around the books
+### Around the books
 
 - **A lexicon:** the words of this project, each defined once, with an example.
 - **Decisions (ADRs):** hard-to-reverse choices, dated, never rewritten, only superseded.
@@ -47,12 +47,12 @@ Anyone, person or agent, can pick the work up from its book alone, in any sessio
 You don't take it all at once: Fieldbook is set up in three rungs, starting with books alone (see
 [the ladder](#the-ladder)).
 
-## How it comes to you
+### How it comes to you
 
 Seven agent skills in the open [Agent Skills](https://agentskills.io/specification) format. Your
 agent uses them as it works; you run one, `fieldbook-bootstrap`, to set things up.
 
-## Why Fieldbook works this way
+### Why Fieldbook works this way
 
 Agents act on what people externalize, what they put outside their heads: what words mean
 (semantic), how things are done (procedural), where work stands and why (situational), and what an
@@ -75,7 +75,7 @@ The measure is in the people and agents using it: understanding, crystallization
 empathy, alignment, and work that flows. The analysis behind this, by Fieldbook's author, in full:
 [`why.md`](skills/fieldbook-bootstrap/references/why.md).
 
-## The ladder
+### The ladder
 
     rung 3   contracts · the code profile · parallel streams
     rung 2   the lexicon · decisions (ADRs) · explorations
@@ -84,7 +84,7 @@ empathy, alignment, and work that flows. The analysis behind this, by Fieldbook'
 The bootstrap sets up one rung at a time, teaching as it asks; run it again to climb. The skills
 read the rung a repository reached and don't push past it.
 
-## Rules and procedures
+### Rules and procedures
 
 - **The repository holds the rules:** `AGENTS.md`, `how-we-work.md`, the templates and READMEs,
   installed once by `fieldbook-bootstrap` and owned by the repository from then on.
@@ -93,7 +93,7 @@ read the rung a repository reached and don't push past it.
 - **Each skill is self-contained.** Every file it needs is inside its own folder. Where one hands
   off to another, it still works alone and says what to do without it.
 
-## The skills
+### The skills
 
 | Skill                 | Invoked by        | Produces                                         |
 | --------------------- | ----------------- | ------------------------------------------------ |
@@ -111,21 +111,30 @@ read the rung a repository reached and don't push past it.
 
 The running example in the skills and templates is a small online shop.
 
-## Layout
+### Layout
 
     skills/
       fieldbook-bootstrap/   SKILL.md
-                             references/   why.md, method.md, teaching.md, adapting.md
+                             references/   core.md (canonical), why.md, method.md, teaching.md,
+                                           adapting.md
+                             scripts/      stamps.py
                              assets/       AGENTS-sections.md, code-profile.md,
                                            docs/ (the docs tree as installed, with the first book)
-      fieldbook-manage/      SKILL.md; assets/books/ (index, book, plan, history-entry templates)
-      fieldbook-decide/      SKILL.md; assets/adr/ (README, template)
-      fieldbook-lexicon/     SKILL.md; references/why.md (an excerpt); assets/entry.md
+      fieldbook-manage/      SKILL.md; assets/books/ (index, book, plan, history-entry templates);
+                             scripts/ (books_index.py, stamps.py)
+      fieldbook-decide/      SKILL.md; assets/adr/ (README, template), assets/books/templates/
+                             (history entry); scripts/stamps.py
+      fieldbook-lexicon/     SKILL.md; references/why.md (an excerpt); assets/entry.md;
+                             scripts/stamps.py
       fieldbook-audit/       SKILL.md
-      fieldbook-archive/     SKILL.md; assets/books/archive/README.md
-      fieldbook-parallel/    SKILL.md; assets/stream-brief.md
+      fieldbook-archive/     SKILL.md; assets/books/archive/README.md; scripts/stamps.py
+      fieldbook-parallel/    SKILL.md; assets/stream-brief.md, assets/books/templates/ (history
+                             entry)
 
-## Install
+    Every skill also carries references/core.md, the shared rules, identical to bootstrap's.
+    Scripts are optional: each states its rule, which an agent follows by hand without Python.
+
+### Install
 
 Fieldbook is installed per repository, so the version a repository uses is in its own history.
 
@@ -133,18 +142,18 @@ Fieldbook is installed per repository, so the version a repository uses is in it
 2. Commit the skills, then ask an agent to set up Fieldbook. `fieldbook-bootstrap` teaches each
    choice as it asks, shows its plan, and writes `AGENTS.md` and the docs once you confirm.
 
-## Upgrade
+### Upgrade
 
 1. Copy the folders again, replacing the old ones.
 2. Ask for Fieldbook to be set up again. The bootstrap finds the markers it left in `AGENTS.md`,
    shows the new text beside anything the repository edited, drafts an ADR for any changed rule,
    and records the upgrade in the repository's how-we-work book.
 
-## Versioning
+### Versioning
 
 - **One version for the suite.** Every `SKILL.md` carries it in `metadata.version`, and every
   `AGENTS.md` section the bootstrap writes carries it in its markers
-  (`<!-- fieldbook:begin how-we-work v0.4.0 -->`).
+  (`<!-- fieldbook:begin how-we-work v0.5.0 -->`).
 - **A release changes them together.** The markers tell a rerun which version a repository's docs
   came from.
-- **This release:** 0.4.0.
+- **This release:** 0.5.0.

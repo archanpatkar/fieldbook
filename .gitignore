@@ -1,0 +1,4 @@
+# Explorations are local (Fieldbook rung 2): drafts stay on this machine.
+docs/explorations/*
+!docs/explorations/README.md
+docs/books/*/explorations/
