@@ -23,18 +23,16 @@ Fieldbook brings that habit to a code repository. Knowledge is written down wher
 agents read it, in small, familiar shapes, as the work goes rather than after it. Over time, the
 repository itself teaches whoever reads it, person or agent, today or months from now.
 
-### Books: living records of work
+### Books: a living record of each piece of work
 
-Each piece of work gets a **book**. A book is a living thing:
+Work outlives the conversations it happens in. Someone asks _why_ a choice was made, and the
+answer has gone with the session that made it.
 
-    proposed ──► taken up ──► merged ──► landed ──► archived
-     born         grows        matures              rests
+So each piece of work gets a **book**: a folder in the repository that holds why the work exists,
+what has been decided, and where it stands today. It is written as the work goes, so it is never
+out of date.
 
-- It **remembers:** its history is dated entries, never rewritten.
-- It **knows where it stands:** its front page is kept current.
-- It is **tended by the work itself,** so it never falls behind.
-
-Anyone, person or agent, can pick the work up from its book alone, in any session.
+Anyone, person or agent, can pick the work up from its book alone.
 
 ### Around the books
 
